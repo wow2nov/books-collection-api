@@ -1,4 +1,5 @@
 import express from "express";
+import { pool } from "./config/db.js";
 
 const app = express();
 const post = 4000;
@@ -8,6 +9,22 @@ app.use(express.json());
 app.get("/",(req, res) => {
   res.json({message: "Book Collection API is running"})
 });
+
+app.get("/test-db", async (req,res) => {
+  try {
+    const result = await pool.query("SELECT NOW()");
+    res.status(200).json({
+      success: true,
+      time: result.rows[0].now,
+    });
+  } catch (error) {
+      res.status(500).json({
+        success: false,
+        error: error,
+      });
+  }
+});
+
 
 app.listen(post,() => {
   console.log(`Server running on port ${post}`);
