@@ -25,7 +25,6 @@ app.get("/test-db", async (req,res) => {
   }
 });
 
-
 app.listen(post,() => {
   console.log(`Server running on port ${post}`);
 });

@@ -29,7 +29,7 @@ export const createUser = async (req,res) => {
 
 export const loginUser = async (req, res) => {
     try {
-        const { email, pasword } = req.body;
+        const { email, password } = req.body;
 
         const result = await pool.query(
             `select * from users where email = $1`,
@@ -38,7 +38,7 @@ export const loginUser = async (req, res) => {
     const user = result.rows[0];
 
     if (!user) {
-        return resstatus(404).json({
+        return res.status(404).json({
             success: false,
             message: "User not found"
         });
@@ -69,4 +69,19 @@ export const loginUser = async (req, res) => {
         message: "Internal Server Error"
     });
    }
+};
+
+export const logoutUser = async (req, res) => {
+    try{
+        res.status(200).json({
+            success: true,
+            message: "Logout successful"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
 };
