@@ -8,5 +8,5 @@ const router = express.Router();
 
 router.post("/books", authMiddleware ,validateCreateBook, createBook);
 router.get("/books", authMiddleware,getBooksByUser);
-
-export default router;
+router.put("/books/:id", authMiddleware, updateBook);
+router.delete("/books/:id", authMiddleware , deleteBook);

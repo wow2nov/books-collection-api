@@ -46,3 +46,67 @@ export const getBooksByUser = async (req, res) => {
         })
     }
 }
+
+export const updateBook = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { title, author } = req.body;
+        const user_id = req.user.id;
+
+        const result = await pool.query(
+            `update books
+            set title = $1, author =$2
+            Where id = $3 and user_id = $4
+            returning *`,
+            [title, author, id, user_id]
+        );
+    if (result.rows.length === 0) {
+        return res.status(404).json({
+            success: false,
+            message: "Book not found"
+        });
+    }
+
+    res.status(200).json({
+        success: false,
+        book: result.rows[0]
+    })
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Internal Server Error"
+        });
+    }
+}; 
+
+export const deleteBook = async (req, res) => {
+    try{
+        const { id } = req.params;
+        const user_id = req.user.id;
+
+        const result = await pool.query(
+            `delete from books where id = $1 and user_id = $2
+            returning * `,
+            [id, user_id]
+        );
+    
+        if (result.rows.length === 0){
+            return res.status(404).json({
+                success: false,
+                message:"Book not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "book deleted successfully"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Internal Server Error"
+        })
+    }
+}
