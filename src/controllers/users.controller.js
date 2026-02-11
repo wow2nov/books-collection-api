@@ -1,13 +1,17 @@
 import pool from "../config/db.js";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
  
 export const createUser = async (req,res) => {
     try { 
         const { name, email, password } = req.body;
 
+        const hashedPassword = await bcrypt.hash(password, 10);
+
         const result = await pool.query (
             `insert into users (name, email, password) 
              values ($1, $2, $3) returning * ` ,
-             [name, email, password]
+             [name, email, hashedPassword]
         );
         
         res.status(201).json({
@@ -21,4 +25,48 @@ export const createUser = async (req,res) => {
             message: "Internal Server Error"
         });
     }
+};
+
+export const loginUser = async (req, res) => {
+    try {
+        const { email, pasword } = req.body;
+
+        const result = await pool.query(
+            `select * from users where email = $1`,
+            [email]
+        );
+    const user = result.rows[0];
+
+    if (!user) {
+        return resstatus(404).json({
+            success: false,
+            message: "User not found"
+        });
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password)
+
+    if(!isMatch) {
+        return res.status(401).json({
+            success: false,
+            message: "Invalid password"
+        });
+    }
+    
+    const token = jwt.sign(
+        {id: user.id},
+        "mysecretkey",
+        { expiresIn: "1d" }
+    );
+
+    res.status(200).json({
+        success: true,
+        token,
+    });
+   } catch (error) {
+    res.status(500).json({
+        success: false,
+        message: "Internal Server Error"
+    });
+   }
 };

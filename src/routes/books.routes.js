@@ -2,10 +2,11 @@ import express from "express";
 
 import { createBook,getBooksByUser } from "../controllers/books.controller.js";
 import { validateCreateBook } from "../validators/books.validator.js"
+import { authMiddleware } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 
-router.post("/books", validateCreateBook, createBook);
-router.get("/books", getBooksByUser);
+router.post("/books", authMiddleware ,validateCreateBook, createBook);
+router.get("/books", authMiddleware,getBooksByUser);
 
 export default router;

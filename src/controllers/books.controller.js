@@ -2,7 +2,9 @@ import pool from "../config/db.js";
 
 export const createBook = async (req, res) => {
  try{
-        const {title, author, user_id} = req.body;
+        const {title, author} = req.body;
+
+        const user_id = req.user.id;
 
         const result = await pool.query(
             `insert into books (title, author, user_id) 
