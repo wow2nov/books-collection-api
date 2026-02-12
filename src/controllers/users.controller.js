@@ -51,7 +51,7 @@ export const loginUser = async (req, res) => {
     const user = result.rows[0];
 
     if (!user) {
-        return res.status(404).json({
+        return res.status(401).json({
             success: false,
             message: "Invalid email or password"
         });

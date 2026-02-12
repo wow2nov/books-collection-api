@@ -7,9 +7,8 @@ import { authMiddleware } from "../middlewares/auth.middleware.js";
 const booksRouter = express.Router();
 
 booksRouter.post("/", authMiddleware ,validateCreateBook, createBook);
-booksRouter.get("/", authMiddleware,getBooksByUser);
-booksRouter.get("/", getBookById );
-booksRouter.get("/:id", getBookById);
+booksRouter.get("/", authMiddleware, getBooksByUser);
+booksRouter.get("/:id", authMiddleware, getBookById);
 booksRouter.put("/:id", authMiddleware,validateCreateBook,updateBook);
 booksRouter.delete("/:id", authMiddleware , deleteBook);
 

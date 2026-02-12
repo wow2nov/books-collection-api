@@ -49,10 +49,12 @@ export const getBooksByUser = async (req, res) => {
 export const getBookById = async (req, res) => {
     try {
       const { id } = req.params;
+      const user_id = req.user.id;
+
   
       const result = await pool.query(
-        "SELECT * FROM books WHERE id = $1",
-        [id]
+        "SELECT * FROM books WHERE id = $1 and user_id = $2",
+        [id, user_id]
       );
   
       if (result.rows.length === 0) {
@@ -76,7 +78,7 @@ export const getBookById = async (req, res) => {
     }
   };
   
-  
+
 export const updateBook = async (req, res) => {
     try {
         const { id } = req.params;
