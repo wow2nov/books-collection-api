@@ -1,9 +1,12 @@
-console.log("🔥 THIS IS THE REAL SRC APP 🔥");
+console.log("🌈 Hello ");
 
 import express from "express";
 import { pool } from "./config/db.js";
 import booksRouter from "./routes/books.routes.js";
 import usersRouter from "./routes/users.routes.js";
+import swaggerUi from "swagger-ui-express";
+import swaggerSpec from "./swagger.js";
+
 
 const app = express();
 const port = process.env.PORT || 4000;
@@ -11,6 +14,8 @@ const port = process.env.PORT || 4000;
 app.use(express.json());
 app.use("/auth", usersRouter);
 app.use("/books", booksRouter);
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 
 app.get("/",(req, res) => {
   res.json({message: "Book Collection API is running"})

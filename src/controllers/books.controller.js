@@ -2,14 +2,14 @@ import { pool } from "../config/db.js";
 
 export const createBook = async (req, res) => {
  try{
-        const {title, author} = req.body;
+        const {title, author, category} = req.body;
 
         const user_id = req.user.id;
 
         const result = await pool.query(
-            `insert into books (title, author, user_id) 
-            values ($1, $2, $3) returning *`,
-            [title, author, user_id]
+            `insert into books (title, author, category, user_id) 
+            values ($1, $2, $3, $4) returning *`,
+            [title, author,category, user_id]
     );
 
     res.status(201).json({
@@ -78,7 +78,6 @@ export const getBookById = async (req, res) => {
     }
   };
   
-
 export const updateBook = async (req, res) => {
     try {
         const { id } = req.params;
