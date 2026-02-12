@@ -1,3 +1,5 @@
+console.log("🔥 THIS IS THE REAL SRC APP 🔥");
+
 import express from "express";
 import { pool } from "./config/db.js";
 import booksRouter from "./routes/books.routes.js";
@@ -7,8 +9,8 @@ const app = express();
 const port = process.env.PORT || 4000;
 
 app.use(express.json());
-app.use("/api/auth", usersRouter);
-app.use("/api/books", booksRouter);
+app.use("/auth", usersRouter);
+app.use("/books", booksRouter);
 
 app.get("/",(req, res) => {
   res.json({message: "Book Collection API is running"})
@@ -27,6 +29,10 @@ app.get("/test-db", async (req,res) => {
         message: "Database connection failed"
       });
   }
+});
+
+app.get("/test", (req, res) => {
+  res.send("Server works");
 });
 
 app.listen(port,() => {
