@@ -1,10 +1,11 @@
 import express from "express";
 import { createUser, loginUser, logoutUser } from "../controllers/users.controller.js";
+import { validateCreateUser , validateLogin } from "../validators/users.validator.js";
 
-const router = express.Router();
+const usersRouter = express.Router();
 
-router.post("/register", createUser);
-router.post("/login", loginUser);
-router.post("/logout", logoutUser);
+usersRouter.post("/register", validateCreateUser, createUser);
+usersRouter.post("/login", validateLogin, loginUser);
+usersRouter.post("/logout", logoutUser);
 
-export default router;
+export default usersRouter;

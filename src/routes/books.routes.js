@@ -4,9 +4,11 @@ import { createBook,deleteBook,getBooksByUser, updateBook } from "../controllers
 import { validateCreateBook } from "../validators/books.validator.js"
 import { authMiddleware } from "../middlewares/auth.middleware.js";
 
-const router = express.Router();
+const booksRouter = express.Router();
 
-router.post("/books", authMiddleware ,validateCreateBook, createBook);
-router.get("/books", authMiddleware,getBooksByUser);
-router.put("/books/:id", authMiddleware, updateBook);
-router.delete("/books/:id", authMiddleware , deleteBook);
+booksRouter.post("/books", authMiddleware ,validateCreateBook, createBook);
+booksRouter.get("/books", authMiddleware,getBooksByUser);
+booksRouter.put("/books/:id", authMiddleware,validateCreateBook,updateBook);
+booksRouter.delete("/books/:id", authMiddleware , deleteBook);
+
+export default booksRouter;

@@ -1,4 +1,4 @@
-import pool from "../config/db.js";
+import { pool } from "../config/db.js";
 
 export const createBook = async (req, res) => {
  try{
@@ -24,10 +24,9 @@ export const createBook = async (req, res) => {
    }
 };
 
-
 export const getBooksByUser = async (req, res) => {
     try {
-        const { user_id } = req.query
+        const user_id = req.user.id;
 
         const result = await pool.query (
             `select * from books where user_id = $1`,
@@ -65,10 +64,11 @@ export const updateBook = async (req, res) => {
             success: false,
             message: "Book not found"
         });
+
     }
 
     res.status(200).json({
-        success: false,
+        success: true,
         book: result.rows[0]
     })
 
@@ -109,4 +109,4 @@ export const deleteBook = async (req, res) => {
             message: "Internal Server Error"
         })
     }
-}
+};

@@ -1,10 +1,14 @@
 import express from "express";
 import { pool } from "./config/db.js";
+import booksRouter from "./routes/books.routes.js";
+import usersRouter from "./routes/users.routes.js";
 
 const app = express();
-const post = 4000;
+const port = process.env.PORT || 4000;
 
 app.use(express.json());
+app.use("/api/auth", usersRouter);
+app.use("/api/books", booksRouter);
 
 app.get("/",(req, res) => {
   res.json({message: "Book Collection API is running"})
@@ -20,11 +24,11 @@ app.get("/test-db", async (req,res) => {
   } catch (error) {
       res.status(500).json({
         success: false,
-        error: error,
+        message: "Database connection failed"
       });
   }
 });
 
-app.listen(post,() => {
-  console.log(`Server running on port ${post}`);
+app.listen(port,() => {
+  console.log(`Server running on port ${port}`);
 });

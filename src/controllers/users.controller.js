@@ -1,4 +1,4 @@
-import pool from "../config/db.js";
+import { pool } from "../config/db.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
  
@@ -6,11 +6,24 @@ export const createUser = async (req,res) => {
     try { 
         const { name, email, password } = req.body;
 
+        const existingUser = await pool.query(
+            `select * from users where email = $1`,
+            [email]
+        );
+
+        if(existingUser.rows.length > 0){
+            return res.status(400).json({
+                success:false,
+                message: "Email already exists"
+            });
+
+        }
+
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const result = await pool.query (
             `insert into users (name, email, password) 
-             values ($1, $2, $3) returning * ` ,
+             values ($1, $2, $3) returning id, name, email ` ,
              [name, email, hashedPassword]
         );
         
@@ -40,7 +53,7 @@ export const loginUser = async (req, res) => {
     if (!user) {
         return res.status(404).json({
             success: false,
-            message: "User not found"
+            message: "Invalid email or password"
         });
     }
 
@@ -49,7 +62,7 @@ export const loginUser = async (req, res) => {
     if(!isMatch) {
         return res.status(401).json({
             success: false,
-            message: "Invalid password"
+            message: "Invalid email or password"
         });
     }
     
